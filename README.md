@@ -1,55 +1,56 @@
-### Unsplash 👀 Image API 🖼
+# Unsplash Example
 
-![Screenshot](https://codersera.com/blog/wp-content/uploads/2021/03/learn-android-programming.png)
+[![CI](https://github.com/halilozel1903/UnsplashExample/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/UnsplashExample/actions/workflows/ci.yml)
 
-Unsplash Clone application; **Dagger Hilt**, **Coroutines**, **Lifecycle**, **LiveData**, **ViewModel**, **Retrofit**, **Coil** based on **MVVM** Architecture.
+An Android app that shows the latest photos from [Unsplash](https://unsplash.com) and searches all of them. Written in Kotlin with Jetpack Compose, Retrofit and Coil.
 
-Photos taken from api are shown in the app. Image API: https://unsplash.com/developers 
+## Screenshots
 
-## Architecture 🏛
+| Photos | Photos | Photos |
+| :---: | :---: | :---: |
+| <img src="screenshots/screen1.png" width="220" alt="Photo grid"> | <img src="screenshots/screen2.png" width="220" alt="Photo grid"> | <img src="screenshots/screen3.png" width="220" alt="Photo grid"> |
 
-**Model - View - ViewModel (MVVM)** is the industry recognized software architecture pattern that overcomes all drawbacks of MVP and MVC design patterns. MVVM suggests separating the data presentation logic(Views or UI) from the core business logic part of the application
+These were taken with an earlier version of the app.
 
-![Screenshot](https://androidwave.com/wp-content/uploads/2019/05/mvvm-architecture-app-in-android.png)
+## Features
 
+- A grid in which every photo keeps its shape
+- More photos when you come to the end
+- Search in all of Unsplash
+- A page for each photo with the name of the photographer and a link to Unsplash
+- Clear messages for a missing connection, a wrong key and a used up limit
 
-## Libraries 🛠 ⚙️
-![Screenshot](https://anteelo.com/wp-content/uploads/2021/05/Android-libraries.jpg)
-- [Kotlin](https://github.com/JetBrains/kotlin) -> The Kotlin Programming Language.
-- [Retrofit](https://github.com/square/retrofit) -> A type-safe HTTP client for Android and the JVM.
-- [OkHttp](https://github.com/square/okhttp) -> Square’s meticulous HTTP client for the JVM, Android, and GraalVM.
-- [Coroutines](https://github.com/Kotlin/kotlinx.coroutines) -> Library support for Kotlin coroutines
-- [Lifecycle](https://developer.android.com/jetpack/androidx/releases/lifecycle) -> Perform actions in response to a change in the lifecycle status of another component, such as activities and fragments.
-- [Dagger Hilt](https://developer.android.com/training/dependency-injection/hilt-android) -> Hilt provides a standard way to incorporate Dagger dependency injection into an Android application.
-- [LiveData](https://developer.android.com/topic/libraries/architecture/livedata) -> LiveData is an observable data holder class.
-- [ViewModel](https://developer.android.com/topic/libraries/architecture/viewmodel) -> ViewModel class is designed to store and manage UI-related data in a lifecycle conscious way.
-- [Coil](https://github.com/coil-kt/coil) -> Image loading for Android backed by Kotlin Coroutines.
+## Set up the access key
 
-## Android 📱 Application Screens 📸
+1. Create an app on [unsplash.com/oauth/applications](https://unsplash.com/oauth/applications) and copy its access key.
+2. Add it to `local.properties` in the root of the project. Git ignores this file, so the key stays on your computer:
 
-<img src="https://github.com/halilozel1903/UnsplashExample/blob/master/screenshots/screen1.png" width="250" /> <img src="https://github.com/halilozel1903/UnsplashExample/blob/master/screenshots/screen2.png" width="250" />  <img src="https://github.com/halilozel1903/UnsplashExample/blob/master/screenshots/screen3.png" width="250" />
+   ```properties
+   UNSPLASH_ACCESS_KEY=your_key
+   ```
 
-## License ℹ️
+An environment variable with the same name works too. A demo key allows 50 requests an hour.
+
+## How it is built
+
+| Part | What it does |
+| --- | --- |
+| [`UnsplashService`](app/src/main/java/com/halil/ozel/unsplashexample/data/UnsplashService.kt) | The API with Retrofit and kotlinx.serialization |
+| [`PhotosViewModel`](app/src/main/java/com/halil/ozel/unsplashexample/PhotosViewModel.kt) | Search and pages in one `StateFlow` |
+| [`PhotosScreen`](app/src/main/java/com/halil/ozel/unsplashexample/PhotosScreen.kt) | The grid and the page of a photo |
+
+The [tests](app/src/test/java/com/halil/ozel/unsplashexample/UnsplashServiceTest.kt) use a local web server and need no key.
+
+## Run it
+
+Open the project in a current Android Studio and run the `app` configuration, or build it from the command line with JDK 21:
+
+```bash
+git clone https://github.com/halilozel1903/UnsplashExample.git
+cd UnsplashExample
+./gradlew installDebug
 ```
-MIT License
 
-Copyright (c) 2023 Halil OZEL
+## License
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+MIT, see [LICENSE](LICENSE).
